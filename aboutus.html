@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Tech Company Layout</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+    /* --- TESTIMONIALS SECTION STYLES --- */
+
+.testimonial-section {
+    padding: 50px 10%;
+    background-color: #fff; /* Assuming a white or light background for the whole page */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.testimonial-card {
+    display: flex;
+    align-items: center;
+    border-radius: 15px; /* Rounded corners for the card */
+    margin-bottom: 30px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    color: #333;
+}
+
+/* Color Classes matching the image */
+.purple-bg {
+    background-color: #E6E0F8; /* Light Lavender/Purple */
+}
+
+.orange-bg {
+    background-color: #FEEEDD; /* Light Peach/Orange */
+    /* For the second card, the image is on the left, so we use flex-direction: row-reverse */
+    flex-direction: row-reverse; 
+}
+
+.yellow-green-bg {
+    background-color: #F8FFE0; /* Light Yellow-Green */
+}
+
+/* Quote Image Styling */
+.quote-image {
+    width: 150px; /* Fixed size for the image container */
+    height: 150px;
+    overflow: hidden;
+    border-radius: 50%; /* Makes the image circular */
+    border: 5px solid white; /* White border around the image */
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0; /* Prevents the image from shrinking */
+}
+
+.quote-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image fills the circular container */
+    display: block;
+}
+
+/* Quote Content Styling */
+.quote-content {
+    flex-grow: 1; /* Allows content to take up the remaining space */
+    padding: 0 20px;
+}
+
+.quote-content h3 {
+    font-size: 1.8em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    /* Text color is black for the purple/orange cards, but dark green/black for the yellow-green card */
+}
+
+.quote-text {
+    font-size: 1.5em;
+    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+    font-style: italic; /* Text appears slightly italicized in the image */
+}
+
+/* Adjust spacing for the reversed card (orange-bg) */
+.orange-bg .quote-content {
+    padding-left: 0;
+    padding-right: 20px;
+}
+.orange-bg .quote-image {
+    margin-right: 0;
+    margin-left: 20px;
+}
+
+/* Adjust spacing for the regular cards */
+.purple-bg .quote-image,
+.yellow-green-bg .quote-image {
+    order: 2; /* Puts image on the right */
+}
+.purple-bg .quote-content,
+.yellow-green-bg .quote-content {
+    order: 1; /* Puts content on the left */
+}
+
+
+/* --- RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .testimonial-card {
+        flex-direction: column; /* Stack image and content vertically */
+        text-align: center;
+    }
+
+    .quote-image {
+        margin: 0 auto 20px auto; /* Center image and add bottom margin */
+    }
+
+    .quote-content {
+        padding: 0;
+    }
+    
+    /* Reset layout for the orange card when stacked */
+    .orange-bg {
+        flex-direction: column; 
+    }
+    .orange-bg .quote-image {
+        margin: 0 auto 20px auto;
+    }
+}
+:root {
+    /* Use the yellow-green background color from the image */
+    --footer-bg-color: #dfff00; 
+    --footer-text-color: #000000;
+}
+
+.main-footer {
+    background-color: hwb(60 0% 0%);
+    color: black;
+    padding: 50px 10%;
+    font-family: sans-serif;
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+/* Logo and Brand Section */
+.footer-brand {
+    width: 25%;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.footer-brand .logo img {
+    width: 60px; /* Larger logo size */
+    height: auto;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* Link Columns Container */
+.footer-links {
+    display: flex;
+    justify-content: space-around;
+    width: 70%;
+}
+
+.footer-column {
+    margin-right: 20px;
+}
+
+.footer-column h4 {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 8px;
+}
+
+.footer-column ul li a,
+.footer-column ul li span {
+    color: var(--footer-text-color);
+    text-decoration: none;
+    font-size: 0.95em;
+    display: block;
+}
+
+/* Contact Info Styling */
+.contact-info ul li {
+    display: flex;
+    align-items: center;
+}
+
+.contact-info ul li i {
+    margin-right: 10px;
+    font-size: 1em;
+}
+
+/* --- Social Icons (Bottom Right) --- */
+.footer-social {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1); /* Subtle separator line */
+}
+
+.footer-social a {
+    color: var(--footer-text-color);
+    font-size: 1.5em;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+/* --- RESPONSIVENESS (Tablet/Mobile) --- */
+@media (max-width: 992px) {
+    .footer-grid {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-brand {
+        width: 100%;
+        margin-bottom: 30px;
+    }
+
+    .footer-brand .logo {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 5px;
+    }
+
+    .footer-links {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .footer-column {
+        width: 45%; /* Two columns per row on smaller tablets */
+        margin-bottom: 25px;
+    }
+
+    .footer-column ul {
+        text-align: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .footer-links {
+        flex-direction: column; /* Stack all columns on mobile */
+    }
+
+    .footer-column {
+        width: 100%;
+        margin-right: 0;
+    }
+    
+    .footer-social {
+        justify-content: center; /* Center social icons on mobile */
+    }
+}
+</style>
+</head>
+<body>
+
+  <!-- WRAPPER FOR PAGE TRANSITION -->
+  <div class="page-wrapper">
+
+    <header class="main-header">
+      <div class="header-top">
+        <div class="logo">
+          <img src="images/images.jpeg" alt="Tech Company Logo">
+          <span>Tech Company</span>
+        </div>
+
+        <div class="search-bar">
+          <input type="text" placeholder="Search For">
+          <button><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="header-icons">
+          <a href="#"><i class="fas fa-shopping-cart"></i></a>
+          <a href="#"><i class="fas fa-bell"></i></a>
+          <a href="#" class="register-btn" id="authToggle">Register</a>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <ul>
+          <li><a href="home.html" class="page-link">Home</a></li>
+          <li><a href="aboutus.html" class="page-link">About Us</a></li>
+          <li><a href="product.html" class="page-link">Product</a></li>
+          <li><a href="services.html" class="page-link">Service</a></li>
+          <li><a href="#" class="page-link">Contact</a></li>
+          <li><a href="blogs.html" class="page-link">Blogs</a></li>
+        </ul>
+      </nav>
+    </header>
+<section class="testimonial-section">
+    
+    <div class="testimonial-card purple-bg">
+        <div class="quote-content">
+            <h3 class="quote-source">Amanda Faulkner (New Zealand)</h3>
+            <blockquote class="quote-text">
+                “My Apple Watch kept sending alerts that my resting heart rate was way higher than normal... I eventually decided to see my GP. That decision probably saved my life—it led to a diagnosis of acute myeloid leukemia”
+            </blockquote>
+        </div>
+        <div class="quote-image">
+            <img src="images/Rectangle 287.png" alt="Amanda Faulkner">
+        </div>
+    </div>
+
+    <div class="testimonial-card orange-bg">
+        <div class="quote-image">
+            <img src="images/Rectangle 261.png" alt="Sneha Saha">
+        </div>
+        <div class="quote-content">
+            <h3 class="quote-source">Sneha Saha (Delhi, India)</h3>
+            <blockquote class="quote-text">
+                “If the Apple Watch had not alerted me of the serious condition around midnight, I would have lost my life.” Her atrial fibrillation—heart rate exceeding 230 bpm—was detected during a potentially fatal episode prompting emergency care
+            </blockquote>
+        </div>
+    </div>
+    
+    <div class="testimonial-card yellow-green-bg">
+        <div class="quote-image">
+            <img src="images/Rectangle 262.png" alt="Frank Haggerty">
+        </div>
+        <div class="quote-content">
+            <h3 class="quote-source">Frank Haggerty (New Jersey, USA)</h3>
+            <blockquote class="quote-text">
+                "Quite frankly, had I not had the watch on, I wouldn't be sitting here today. It's my best friend." His Apple Watch detected a resting heart rate of just 30 bpm, leading to a pacemaker implant for complete heart block
+            </blockquote>
+        </div>
+       
+    
+    </div>
+</section>
+<footer class="main-footer">
+    <div class="footer-grid">
+        
+        <div class="footer-brand">
+            <div class="logo">
+                <img src="images/images.jpeg" alt="Tech Company Logo"> 
+            </div>
+            <span>Tech Company</span>
+        </div>
+
+        <div class="footer-links">
+            
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About US</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Community</a></li>
+                    <li><a href="#">Testimonial</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Webians</a></li>
+                    <li><a href="#">Feedback</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Links</h4>
+                <ul>
+                    <li><a href="#">Course</a></li>
+                    <li><a href="#">Service</a></li>
+                    <li><a href="#">All in ond</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column contact-info">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li>
+                        <i class="fas fa-phone-alt"></i> 
+                        <span>+91 7789879034</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i> 
+                        <span>nazer2000@gmail</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+    
+    <div class="footer-social">
+        <a href="#" aria-label="Google"><i class="fab fa-google"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+    </div>
+
+</footer>
+<script>
+    const authToggle = document.getElementById("authToggle");
+    let showingRegister = true;
+  
+    authToggle.addEventListener("click", function (e) {
+      e.preventDefault();
+      authToggle.textContent = showingRegister ? "Login" : "Register";
+      showingRegister = !showingRegister;
+    });
+  
+    window.addEventListener("load", () => {
+      const wrapper = document.querySelector(".page-wrapper");
+      requestAnimationFrame(() => {
+        wrapper.classList.add("page-enter");
+      });
+    });
+  
+    document.addEventListener("click", function (e) {
+      const link = e.target.closest("a.page-link");
+      if (!link) return;
+  
+      const href = link.getAttribute("href");
+      if (!href || href === "#") return;
+  
+      e.preventDefault();
+  
+      const wrapper = document.querySelector(".page-wrapper");
+      wrapper.classList.remove("page-enter");
+      wrapper.classList.add("page-leave");
+  
+      function goNext(event) {
+        if (event.target !== wrapper) return;
+        wrapper.removeEventListener("transitionend", goNext);
+        window.location.href = href;
+      }
+  
+      wrapper.addEventListener("transitionend", goNext);
+    });
+  </script>
+
+
+
+</body>
+</html>

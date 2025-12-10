@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Startup Tech Company Layout</title>
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+  <!-- WRAPPER FOR PAGE TRANSITION -->
+  <div class="page-wrapper">
+
+    <header class="main-header">
+      <div class="header-top">
+        <div class="logo">
+          <img src="images/images.jpeg" alt="Tech Company Logo">
+          <span>Tech Company</span>
+        </div>
+
+        <div class="search-bar">
+          <input type="text" placeholder="Search For">
+          <button><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="header-icons">
+          <a href="#"><i class="fas fa-shopping-cart"></i></a>
+          <a href="#"><i class="fas fa-bell"></i></a>
+          <a href="#" class="register-btn" id="authToggle">Register</a>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <ul>
+          <li><a href="home.html" class="page-link">Home</a></li>
+          <li><a href="aboutus.html" class="page-link">About Us</a></li>
+          <li><a href="product.html" class="page-link">Product</a></li>
+          <li><a href="services.html" class="page-link">Service</a></li>
+          <li><a href="#" class="page-link">Contact</a></li>
+          <li><a href="blogs.html" class="page-link">Blogs</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="hero-section">
+      <img src="images/abstract.jpeg"
+           alt="Abstract Tech Background"
+           class="hero-bg-image">
+
+      <div class="hero-content">
+        <h1>Startup Tech <br>Product</h1>
+        <p>
+          This speaks directly to what <br>
+          tech founders and engineers <br>
+          about: speed, reliability <br>
+          and growth
+        </p>
+        <button class="start-btn">Let's Start</button>
+      </div>
+
+      <div class="hero-image">
+        <img src="images/Rectangle 169.png" alt="ASIMO Robot">
+      </div>
+
+      <div class="social-links">
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+      </div>
+
+      <div class="dotted-line-effect"></div>
+    </section>
+
+  </div><!-- /.page-wrapper -->
+
+  
+    <script>
+        const authToggle = document.getElementById("authToggle");
+        let showingRegister = true;
+      
+        authToggle.addEventListener("click", function (e) {
+          e.preventDefault();
+          authToggle.textContent = showingRegister ? "Login" : "Register";
+          showingRegister = !showingRegister;
+        });
+      
+        window.addEventListener("load", () => {
+          const wrapper = document.querySelector(".page-wrapper");
+          requestAnimationFrame(() => {
+            wrapper.classList.add("page-enter");
+          });
+        });
+      
+        document.addEventListener("click", function (e) {
+          const link = e.target.closest("a.page-link");
+          if (!link) return;
+      
+          const href = link.getAttribute("href");
+          if (!href || href === "#") return;
+      
+          e.preventDefault();
+      
+          const wrapper = document.querySelector(".page-wrapper");
+          wrapper.classList.remove("page-enter");
+          wrapper.classList.add("page-leave");
+      
+          function goNext(event) {
+            if (event.target !== wrapper) return;
+            wrapper.removeEventListener("transitionend", goNext);
+            window.location.href = href;
+          }
+      
+          wrapper.addEventListener("transitionend", goNext);
+        });
+      </script>
+  
+  
+
+</body>
+</html>

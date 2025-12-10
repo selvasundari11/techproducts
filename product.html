@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Tech Company Layout</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+  /* Base reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .categories-section {
+    padding: 40px 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+  }
+  
+  /* New container control */
+  .categories-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 1000px;   /* adjust as you like */
+    margin: 0 auto;      /* centers the grid */
+  }
+  
+  
+  /* Title */
+  .categories-title {
+    font-size: 32px;
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: #000000;
+  }
+  
+  /* Product card */
+  .product-card {
+    flex: 0 0 calc(33.333% - 16.7px); /* 3 in a row with gap compensation */
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    padding: 15px 15px 20px;
+    text-align: left;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  /* Hover effect */
+  .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  }
+  
+  /* Product image */
+  .product-card img {
+    width: 70%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  
+  /* Product name */
+  .product-name {
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 5px;
+    margin-bottom: 4px;
+    color: #000000;
+  }
+  
+  /* Price */
+  .product-price {
+    font-size: 14px;
+    font-weight: 600;
+    color: #000000;
+    margin-bottom: 4px;
+  }
+  
+  /* Rating stars */
+  .product-rating {
+    font-size: 14px;
+    color: #ffb400; /* gold-like stars */
+    margin-bottom: 10px;
+  }
+  
+  /* Buy button */
+  .btn-buy {
+    display: inline-block;
+    padding: 6px 18px;
+    border: none;
+    border-radius: 4px;
+    background: #00b300;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  
+  .btn-buy:hover {
+    background: #009900;
+  }
+  
+  /* Responsive: 2 items per row on tablets/mobiles */
+  @media (max-width: 768px) {
+    .product-card {
+      flex: 0 0 calc(50% - 12.5px); /* 2 in a row */
+    }
+  }
+  
+  /* Extra small screens: 1 per row if very narrow */
+  @media (max-width: 480px) {
+    .product-card {
+      flex: 0 0 100%;
+    }
+  
+    .categories-title {
+      font-size: 26px;
+    }
+  }
+  :root {
+    /* Use the yellow-green background color from the image */
+    --footer-bg-color: #dfff00; 
+    --footer-text-color: #000000;
+}
+
+.main-footer {
+    background-color: hwb(60 0% 0%);
+    color: black;
+    padding: 50px 10%;
+    font-family: sans-serif;
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+/* Logo and Brand Section */
+.footer-brand {
+    width: 25%;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.footer-brand .logo img {
+    width: 60px; /* Larger logo size */
+    height: auto;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* Link Columns Container */
+.footer-links {
+    display: flex;
+    justify-content: space-around;
+    width: 70%;
+}
+
+.footer-column {
+    margin-right: 20px;
+}
+
+.footer-column h4 {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 8px;
+}
+
+.footer-column ul li a,
+.footer-column ul li span {
+    color: var(--footer-text-color);
+    text-decoration: none;
+    font-size: 0.95em;
+    display: block;
+}
+
+/* Contact Info Styling */
+.contact-info ul li {
+    display: flex;
+    align-items: center;
+}
+
+.contact-info ul li i {
+    margin-right: 10px;
+    font-size: 1em;
+}
+
+/* --- Social Icons (Bottom Right) --- */
+.footer-social {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1); /* Subtle separator line */
+}
+
+.footer-social a {
+    color: var(--footer-text-color);
+    font-size: 1.5em;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+/* --- RESPONSIVENESS (Tablet/Mobile) --- */
+@media (max-width: 992px) {
+    .footer-grid {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-brand {
+        width: 100%;
+        margin-bottom: 30px;
+    }
+
+    .footer-brand .logo {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 5px;
+    }
+
+    .footer-links {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .footer-column {
+        width: 45%; /* Two columns per row on smaller tablets */
+        margin-bottom: 25px;
+    }
+
+    .footer-column ul {
+        text-align: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .footer-links {
+        flex-direction: column; /* Stack all columns on mobile */
+    }
+
+    .footer-column {
+        width: 100%;
+        margin-right: 0;
+    }
+    
+    .footer-social {
+        justify-content: center; /* Center social icons on mobile */
+    }
+}
+
+     
+      
+</style>
+</head>
+<body>
+
+  <!-- WRAPPER FOR PAGE TRANSITION -->
+  <div class="page-wrapper">
+
+    <header class="main-header">
+      <div class="header-top">
+        <div class="logo">
+          <img src="images/images.jpeg" alt="Tech Company Logo">
+          <span>Tech Company</span>
+        </div>
+
+        <div class="search-bar">
+          <input type="text" placeholder="Search For">
+          <button><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="header-icons">
+          <a href="#"><i class="fas fa-shopping-cart"></i></a>
+          <a href="#"><i class="fas fa-bell"></i></a>
+          <a href="#" class="register-btn" id="authToggle">Register</a>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <ul>
+          <li><a href="home.html" class="page-link">Home</a></li>
+          <li><a href="aboutus.html" class="page-link">About Us</a></li>
+          <li><a href="product.html" class="page-link">Product</a></li>
+          <li><a href="services.html" class="page-link">Service</a></li>
+          <li><a href="#" class="page-link">Contact</a></li>
+          <li><a href="blogs.html" class="page-link">Blogs</a></li>
+        </ul>
+      </nav>
+    </header>
+<!-- Categories Section -->
+<section class="categories-section">
+  <h2 class="categories-title">Categories</h2>
+
+  <div class="categories-grid">
+    <!-- 1 -->
+    <article class="product-card">
+      <img src="images/Rectangle 196.png" alt="Mobile">
+      <h3 class="product-name">Mobile</h3>
+      <p class="product-price">$13000</p>
+      <div class="product-rating">★★★★★</div>
+      <button class="btn-buy">Buy Now</button>
+    </article>
+
+    <!-- 2 -->
+    <article class="product-card">
+      <img src="images/Rectangle 197.png" alt="Laptop">
+      <h3 class="product-name">Laptop</h3>
+      <p class="product-price">$15000</p>
+      <div class="product-rating">★★★★★</div>
+      <button class="btn-buy">Buy Now</button>
+    </article>
+
+    <!-- 3 -->
+    <article class="product-card">
+      <img src="images/Rectangle 198.png" alt="Tablet">
+      <h3 class="product-name">Tablet</h3>
+      <p class="product-price">$15000</p>
+      <div class="product-rating">★★★★★</div>
+      <button class="btn-buy">Buy Now</button>
+    </article>
+
+    <!-- 4 -->
+    <article class="product-card">
+      <img src="images/Rectangle 199.png" alt="Headphones">
+      <h3 class="product-name">Headphones</h3>
+      <p class="product-price">$25000</p>
+      <div class="product-rating">★★★★★</div>
+      <button class="btn-buy">Buy Now</button>
+    </article>
+
+    <!-- 5 -->
+    <article class="product-card">
+      <img src="images/Rectangle 265.png" alt="Refrigerator">
+      <h3 class="product-name">Refrigerator</h3>
+      <p class="product-price">$15000</p>
+      <div class="product-rating">★★★★★</div>
+      <button class="btn-buy">Buy Now</button>
+    </article>
+
+    <!-- 6 -->
+    <article class="product-card">
+      <img src="images/Rectangle 201.png" alt="Washing Machine">
+      <h3 class="product-name">Washing Machine</h3>
+      <p class="product-price">$25000</p>
+      <div class="product-rating">★★★★★</div>
+      <button class="btn-buy">Buy Now</button>
+    </article>
+
+    <!-- 7 -->
+    <article class="product-card">
+      <img src="images/Rectangle 202.png" alt="Smart Watch">
+      <h3 class="product-name">Smart Watch</h3>
+      <p class="product-price">$9000</p>
+      <div class="product-rating">★★★★★</div>
+      <button class="btn-buy">Buy Now</button>
+    </article>
+
+    <!-- 8 -->
+    <article class="product-card">
+      <img src="images/Rectangle 203.png" alt="Game Controller">
+      <h3 class="product-name">Game Controller</h3>
+      <p class="product-price">$6000</p>
+      <div class="product-rating">★★★★★</div>
+      <button class="btn-buy">Buy Now</button>
+    </article>
+
+    <!-- 9 -->
+    <article class="product-card">
+      <img src="images/Rectangle 204.png" alt="Speaker">
+      <h3 class="product-name">Speaker</h3>
+      <p class="product-price">$11000</p>
+      <div class="product-rating">★★★★★</div>
+      <button class="btn-buy">Buy Now</button>
+    </article>
+
+    <!-- 10 -->
+    <article class="product-card">
+      <img src="images/Rectangle 205.png" alt="Mobile 2">
+      <h3 class="product-name">Mobile</h3>
+      <p class="product-price">$12000</p>
+      <div class="product-rating">★★★★☆</div>
+      <button class="btn-buy">Buy Now</button>
+    </article>
+
+    <!-- 11 -->
+    <article class="product-card">
+      <img src="images/Rectangle 206.png" alt="Laptop 2">
+      <h3 class="product-name">Laptop</h3>
+      <p class="product-price">$15500</p>
+      <div class="product-rating">★★★★☆</div>
+      <button class="btn-buy">Buy Now</button>
+    </article>
+
+    <!-- 12 -->
+    <article class="product-card">
+      <img src="images/Rectangle 207.png" alt="Tablet 2">
+      <h3 class="product-name">Tablet</h3>
+      <p class="product-price">$14000</p>
+      <div class="product-rating">★★★★☆</div>
+      <button class="btn-buy">Buy Now</button>
+    </article>
+
+    <!-- 13 -->
+    <article class="product-card">
+      <img src="images/Rectangle 208.png" alt="Headphones 2">
+      <h3 class="product-name">Headphones</h3>
+      <p class="product-price">$20000</p>
+      <div class="product-rating">★★★★☆</div>
+      <button class="btn-buy">Buy Now</button>
+    </article>
+
+    <!-- 14 -->
+    <article class="product-card">
+      <img src="images/Rectangle 209.png" alt="Refrigerator 2">
+      <h3 class="product-name">Refrigerator</h3>
+      <p class="product-price">$17000</p>
+      <div class="product-rating">★★★★☆</div>
+      <button class="btn-buy">Buy Now</button>
+    </article>
+
+    <!-- 15 -->
+    <article class="product-card">
+      <img src="images/Rectangle 210.png" alt="Washing Machine 2">
+      <h3 class="product-name">Washing Machine</h3>
+      <p class="product-price">$26000</p>
+      <div class="product-rating">★★★★☆</div>
+      <button class="btn-buy">Buy Now</button>
+    </article>
+
+    <!-- 16 -->
+    <article class="product-card">
+      <img src="images/Rectangle 211.png" alt="Smart Watch 2">
+      <h3 class="product-name">Smart Watch</h3>
+      <p class="product-price">$9500</p>
+      <div class="product-rating">★★★★☆</div>
+      <button class="btn-buy">Buy Now</button>
+    </article>
+
+    <!-- 17 -->
+    <article class="product-card">
+      <img src="images/Rectangle 200.png" alt="Game Controller 2">
+      <h3 class="product-name">Game Controller</h3>
+      <p class="product-price">$6500</p>
+      <div class="product-rating">★★★★☆</div>
+      <button class="btn-buy">Buy Now</button>
+    </article>
+
+    <!-- 18 -->
+    <article class="product-card">
+      <img src="images/Rectangle 212.png" alt="Speaker 2">
+      <h3 class="product-name">Speaker</h3>
+      <p class="product-price">$11500</p>
+      <div class="product-rating">★★★★☆</div>
+      <button class="btn-buy">Buy Now</button>
+    </article>
+  </div>
+</section>
+<footer class="main-footer">
+  <div class="footer-grid">
+      
+      <div class="footer-brand">
+          <div class="logo">
+              <img src="images/images.jpeg" alt="Tech Company Logo"> 
+          </div>
+          <span>Tech Company</span>
+      </div>
+
+      <div class="footer-links">
+          
+          <div class="footer-column">
+              <h4>Company</h4>
+              <ul>
+                  <li><a href="#">About US</a></li>
+                  <li><a href="#">Services</a></li>
+                  <li><a href="#">Community</a></li>
+                  <li><a href="#">Testimonial</a></li>
+              </ul>
+          </div>
+
+          <div class="footer-column">
+              <h4>Support</h4>
+              <ul>
+                  <li><a href="#">Help Center</a></li>
+                  <li><a href="#">Webians</a></li>
+                  <li><a href="#">Feedback</a></li>
+              </ul>
+          </div>
+
+          <div class="footer-column">
+              <h4>Links</h4>
+              <ul>
+                  <li><a href="#">Course</a></li>
+                  <li><a href="#">Service</a></li>
+                  <li><a href="#">All in ond</a></li>
+              </ul>
+          </div>
+
+          <div class="footer-column contact-info">
+              <h4>Contact Us</h4>
+              <ul>
+                  <li>
+                      <i class="fas fa-phone-alt"></i> 
+                      <span>+91 7789879034</span>
+                  </li>
+                  <li>
+                      <i class="fas fa-envelope"></i> 
+                      <span>nazer2000@gmail</span>
+                  </li>
+              </ul>
+          </div>
+      </div>
+
+  </div>
+  
+  <div class="footer-social">
+      <a href="#" aria-label="Google"><i class="fab fa-google"></i></a>
+      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+  </div>
+
+</footer>
+<script>
+  const authToggle = document.getElementById("authToggle");
+  let showingRegister = true;
+
+  authToggle.addEventListener("click", function (e) {
+    e.preventDefault();
+    authToggle.textContent = showingRegister ? "Login" : "Register";
+    showingRegister = !showingRegister;
+  });
+
+  window.addEventListener("load", () => {
+    const wrapper = document.querySelector(".page-wrapper");
+    requestAnimationFrame(() => {
+      wrapper.classList.add("page-enter");
+    });
+  });
+
+  document.addEventListener("click", function (e) {
+    const link = e.target.closest("a.page-link");
+    if (!link) return;
+
+    const href = link.getAttribute("href");
+    if (!href || href === "#") return;
+
+    e.preventDefault();
+
+    const wrapper = document.querySelector(".page-wrapper");
+    wrapper.classList.remove("page-enter");
+    wrapper.classList.add("page-leave");
+
+    function goNext(event) {
+      if (event.target !== wrapper) return;
+      wrapper.removeEventListener("transitionend", goNext);
+      window.location.href = href;
+    }
+
+    wrapper.addEventListener("transitionend", goNext);
+  });
+</script>
+
+
+
+</body>
+</html>
